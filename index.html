@@ -154,6 +154,52 @@ body {
   }
 }
 
+
+/* Coming Soon dialog */
+.dq-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(5, 10, 22, .72);
+  backdrop-filter: blur(5px);
+}
+.dq-modal-backdrop[hidden] {
+  display: none;
+}
+.dq-modal {
+  width: 100%;
+  max-width: 430px;
+  border: 1px solid rgba(217, 154, 34, .45);
+  border-radius: 24px;
+  background: #fff;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .3);
+  animation: dq-modal-in .2s ease-out;
+}
+.dq-modal-icon {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  border-radius: 18px;
+  background: #fff7e6;
+  color: #946200;
+}
+@keyframes dq-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dq-modal { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
@@ -205,8 +251,8 @@ body {
     <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-600">
       <a class="text-amber-700" href="https://curiosphere-labs.github.io/CurioSphere/">Blog</a>
       <a href="https://curiosphere-labs.github.io/DhiQuest/suraksha-setu.html">POSH &amp; POCSO</a>
-      <a href="skill-check.html">Short Courses</a>
-      <a href="olympiad.html">Olympiad Learning</a>
+      <a href="#" data-coming-soon="Short Courses" aria-haspopup="dialog">Short Courses <span class="ml-1 text-[10px] text-amber-600">Coming Soon</span></a>
+      <a href="#" data-coming-soon="Olympiad Learning" aria-haspopup="dialog">Olympiad Learning <span class="ml-1 text-[10px] text-amber-600">Coming Soon</span></a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -228,8 +274,8 @@ body {
     <nav class="grid gap-1 text-sm font-semibold">
       <a href="https://curiosphere-labs.github.io/CurioSphere/">Blog</a>
       <a class="p-2" href="https://curiosphere-labs.github.io/DhiQuest/suraksha-setu.html">POSH &amp; POCSO</a>
-      <a class="p-2" href="skill-check.html">Short Courses &amp; Certification</a>
-      <a class="p-2" href="olympiad.html">Olympiad Learning — Coming Soon</a>
+      <a class="p-2" href="#" data-coming-soon="Short Courses" aria-haspopup="dialog">Short Courses &amp; Certification <span class="ml-1 text-[10px] text-amber-600">Coming Soon</span></a>
+      <a class="p-2" href="#" data-coming-soon="Olympiad Learning" aria-haspopup="dialog">Olympiad Learning <span class="ml-1 text-[10px] text-amber-600">Coming Soon</span></a>
       <a class="p-2" href="#about">About</a>
       <a class="p-2" href="#contact">Contact</a>
     </nav>
@@ -512,48 +558,46 @@ body {
     </a>
 
     <!-- SHORT COURSES -->
-    <a href="short-courses.html" class="card rounded-3xl p-7 sm:p-8">
+    <a href="#" data-coming-soon="Short Courses" aria-haspopup="dialog" class="card rounded-3xl p-7 sm:p-8">
       <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-700">
         <i data-lucide="graduation-cap" class="w-7 h-7"></i>
       </div>
 
-      <h3 class="mt-5 text-xl font-extrabold">Short Courses &amp; Certification</h3>
+      <div class="mt-5 flex flex-wrap items-center gap-2"><h3 class="text-xl font-extrabold">Short Courses &amp; Certification</h3><span class="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-900">Coming Soon</span></div>
       <p class="mt-3 text-sm leading-relaxed text-slate-600">
-        A growing pathway for practical learning in generative AI, prompt engineering,
-        data analytics and digital productivity. Availability and certification
-        details will be stated clearly.
+        Practical learning pathways in Six Sigma, QC tools, generative AI and data analytics
+        are being developed. Course enrolment and access will open when the section launches.
       </p>
-      <span class="mt-6 inline-flex text-sm font-extrabold text-amber-700">
-        Explore courses ↗
+      <span class="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-amber-700">
+        Coming Soon <i data-lucide="clock-3" class="w-4 h-4"></i>
       </span>
     </a>
 
     <!-- OLYMPIAD -->
-    <a href="olympiad.html" class="card rounded-3xl p-7 sm:p-8">
+    <a href="#" data-coming-soon="Olympiad Learning" aria-haspopup="dialog" class="card rounded-3xl p-7 sm:p-8">
       <div class="flex justify-between gap-4">
         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-700">
           <i data-lucide="trophy" class="w-7 h-7"></i>
         </div>
         <span class="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-900">
-          Under R&amp;D
+          Coming Soon
         </span>
       </div>
 
-      <h3 class="mt-5 text-xl font-extrabold">Olympiad Learning</h3>
+      <div class="mt-5 flex flex-wrap items-center gap-2"><h3 class="text-xl font-extrabold">Olympiad Learning</h3><span class="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-extrabold uppercase text-amber-900">Coming Soon</span></div>
       <p class="mt-3 text-sm leading-relaxed text-slate-600">
-        Planned resources aim to support conceptual understanding, logical reasoning
-        and structured practice. Interactive practice tools are under research
-        and development.
+        Olympiad preparation resources are being developed to support conceptual understanding,
+        logical reasoning and structured practice. The learning section will launch soon.
       </p>
       <span class="mt-6 inline-flex text-sm font-extrabold text-amber-700">
-        View the roadmap ↗
+        Coming Soon <i data-lucide="clock-3" class="w-4 h-4"></i>
       </span>
     </a>
 
   </div>
 
   <p class="mt-5 text-center text-xs text-slate-500">
-    Some linked pages are planned and must be created before those links will work.
+    Short Courses and Olympiad Learning are coming soon. Blog and POSH &amp; POCSO are currently available.
   </p>
 </section>
 
@@ -682,8 +726,8 @@ body {
     <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 font-semibold">
       <a href="https://curiosphere-labs.github.io/CurioSphere/">Blog</a>
       <a href="https://curiosphere-labs.github.io/DhiQuest/suraksha-setu.html">POSH &amp; POCSO</a>
-      <a href="skill-check.html">Short Courses</a>
-      <a href="olympiad.html">Olympiad Learning</a>
+      <a href="#" data-coming-soon="Short Courses" aria-haspopup="dialog">Short Courses <span class="ml-1 text-[10px] text-amber-600">Coming Soon</span></a>
+      <a href="#" data-coming-soon="Olympiad Learning" aria-haspopup="dialog">Olympiad Learning <span class="ml-1 text-[10px] text-amber-600">Coming Soon</span></a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -691,11 +735,90 @@ body {
   </div>
 </footer>
 
+
+<!-- COMING SOON DIALOG -->
+<div id="comingSoonModal"
+     class="dq-modal-backdrop"
+     role="presentation"
+     hidden>
+  <section class="dq-modal"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="comingSoonTitle"
+           aria-describedby="comingSoonMessage">
+    <div class="dq-modal-icon">
+      <i data-lucide="hourglass" class="w-7 h-7"></i>
+    </div>
+    <p class="text-xs font-extrabold uppercase tracking-[.2em] text-amber-700">
+      DhiQuest is growing
+    </p>
+    <h2 id="comingSoonTitle" class="mt-3 text-2xl font-extrabold text-slate-900">
+      Coming Soon!
+    </h2>
+    <p id="comingSoonMessage" class="mt-3 text-sm leading-relaxed text-slate-600">
+      We're working on this learning section. It will be available soon.
+      Thank you for your interest in DhiQuest.
+    </p>
+    <button id="closeComingSoon"
+            type="button"
+            class="mt-6 inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-extrabold text-amber-300 hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-amber-300">
+      Got it
+    </button>
+  </section>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) lucide.createIcons();
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+
+  // Coming Soon dialog for Short Courses and Olympiad Learning.
+  const comingSoonModal = document.getElementById('comingSoonModal');
+  const comingSoonTitle = document.getElementById('comingSoonTitle');
+  const comingSoonMessage = document.getElementById('comingSoonMessage');
+  const closeComingSoon = document.getElementById('closeComingSoon');
+  let lastFocusedElement = null;
+
+  function openComingSoon(sectionName) {
+    lastFocusedElement = document.activeElement;
+    comingSoonTitle.textContent = sectionName + ' — Coming Soon!';
+    comingSoonMessage.textContent =
+      'We are working on the ' + sectionName +
+      ' section. It will be available soon. Thank you for your interest in DhiQuest.';
+    comingSoonModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeComingSoon.focus();
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function closeComingSoonDialog() {
+    comingSoonModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  document.querySelectorAll('[data-coming-soon]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      openComingSoon(link.getAttribute('data-coming-soon'));
+    });
+  });
+
+  closeComingSoon.addEventListener('click', closeComingSoonDialog);
+
+  comingSoonModal.addEventListener('click', event => {
+    if (event.target === comingSoonModal) {
+      closeComingSoonDialog();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !comingSoonModal.hidden) {
+      closeComingSoonDialog();
+    }
+  });
 
   const button = document.getElementById('menuButton');
   const menu = document.getElementById('mobileMenu');
